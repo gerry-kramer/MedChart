@@ -183,6 +183,8 @@ namespace CLI.MedChart
                         }
                     case "7":
                         {
+                            var appointment = new Appointment();
+                            // TODO: Implement logic, add to end of case 9
                             break;
                         }
                     case "8":
@@ -203,6 +205,22 @@ namespace CLI.MedChart
                         }
                     case "9":
                         {
+                            Console.WriteLine();
+                            appointments.ForEach(Console.WriteLine);
+                            Console.WriteLine();
+                            Console.WriteLine("Enter the ID of the appointment to update: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var appointmentToUpdate = appointments
+                                    .Where(a => a != null)
+                                    .FirstOrDefault(a => (a?.Id ?? -1) == intSelection);
+                                if (appointmentToUpdate != null)
+                                {
+                                    // TODO: UPDATE LOGIC PULLING FROM CREATION LOGIC
+                                    Console.WriteLine("Feature not yet implemented.");
+                                }
+                            }
                             break;
                         }
                     case "10":
