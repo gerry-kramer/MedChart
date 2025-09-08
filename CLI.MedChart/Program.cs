@@ -149,22 +149,28 @@ namespace CLI.MedChart
                             break;
                         }
                     case "10":
+                        Console.WriteLine();
                         foreach (var p in patients)
                         {
                             Console.WriteLine(p);
                         }
+                        Console.WriteLine();
                         break;
                     case "11":
+                        Console.WriteLine();
                         foreach (var p in physicians)
                         {
                             Console.WriteLine(p);
                         }
+                        Console.WriteLine();
                         break;
                     case "12":
+                        Console.WriteLine();
                         foreach (var a in appointments)
                         {
                             Console.WriteLine(a);
                         }
+                        Console.WriteLine();
                         break;
                     case "13":
                         cont = false;
