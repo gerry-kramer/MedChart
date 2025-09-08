@@ -185,6 +185,18 @@ namespace CLI.MedChart
                         {
                             var appointment = new Appointment();
                             // TODO: Implement logic, add to end of case 9
+
+                            var maxId = -1;
+                            if (appointments.Any())
+                            {
+                                maxId = appointments.Select(a => a?.Id ?? -1).Max();
+                            }
+                            else
+                            {
+                                maxId = 0;
+                            }
+                            appointment.Id = ++maxId;
+                            appointments.Add(appointment);
                             break;
                         }
                     case "8":
