@@ -7,10 +7,11 @@
         public Physician? Physician { get; set; }
         public int Hour { get; set; }
         public int Minute { get; set; }
+        public int Day { get; set; }
 
         public override string ToString()
         {
-            return $"{Id}. {Patient?.Name} with Dr. {Physician?.Name} at {Hour}:{Minute}";
+            return $"{Id}. {Patient?.Name} with Dr. {Physician?.Name} at {Hour}:{Minute} on {Day}";
         }
     }
 }

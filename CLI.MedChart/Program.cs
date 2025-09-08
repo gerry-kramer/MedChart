@@ -185,6 +185,57 @@ namespace CLI.MedChart
                         {
                             var appointment = new Appointment();
                             // TODO: Implement logic, add to end of case 9
+                            Console.WriteLine();
+                            patients.ForEach(Console.WriteLine);
+                            Console.WriteLine();
+                            Console.WriteLine("Ender Patient ID: ");
+                            var patientIdInput = Console.ReadLine();
+                            if (int.TryParse(patientIdInput, out int patientId))
+                            {
+                                var patient = patients
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == patientId);
+                                if (patient != null)
+                                {
+                                    appointment.Patient = patient;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Patient not found. Appointment creation aborted.");
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid Patient ID. Appointment creation aborted.");
+                                break;
+                            }
+
+                            Console.WriteLine();
+                            physicians.ForEach(Console.WriteLine);
+                            Console.WriteLine();
+                            Console.WriteLine("Ender Physician ID: ");
+                            var physicianIdInput = Console.ReadLine();
+                            if (int.TryParse(physicianIdInput, out int physicianId))
+                            {
+                                var physician = physicians
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == physicianId);
+                                if (physician != null)
+                                {
+                                    appointment.Physician = physician;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Physician not found. Appointment creation aborted.");
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid Physician ID. Appointment creation aborted.");
+                                break;
+                            }
 
                             var maxId = -1;
                             if (appointments.Any())
