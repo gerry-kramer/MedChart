@@ -67,6 +67,16 @@ namespace CLI.MedChart
                         }
                     case "2":
                         {
+                            patients.ForEach(Console.WriteLine);
+                            Console.WriteLine("Enter the ID of the patient to delete: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var patientToDelete = patients
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
+                                patients.Remove(patientToDelete);
+                            }
                             break;
                         }
                     case "3":
@@ -100,6 +110,16 @@ namespace CLI.MedChart
                         }
                     case "5":
                         {
+                            physicians.ForEach(Console.WriteLine);
+                            Console.WriteLine("Enter the ID of the physician to delete: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var physicianToDelete = physicians
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
+                                physicians.Remove(physicianToDelete);
+                            }
                             break;
                         }
                     case "6":
@@ -112,6 +132,16 @@ namespace CLI.MedChart
                         }
                     case "8":
                         {
+                            appointments.ForEach(Console.WriteLine);
+                            Console.WriteLine("Enter the ID of the appointment to delete: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var appointmentToDelete = appointments
+                                    .Where(a => a != null)
+                                    .FirstOrDefault(a => (a?.Id ?? -1) == intSelection);
+                                appointments.Remove(appointmentToDelete);
+                            }
                             break;
                         }
                     case "9":
