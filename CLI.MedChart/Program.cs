@@ -66,9 +66,13 @@ namespace CLI.MedChart
                             break;
                         }
                     case "2":
-                        break;
+                        {
+                            break;
+                        }
                     case "3":
-                        break;
+                        {
+                            break;
+                        }
                     case "4":
                         {
                             var physician = new Physician();
@@ -95,15 +99,25 @@ namespace CLI.MedChart
                             break;
                         }
                     case "5":
-                        break;
+                        {
+                            break;
+                        }
                     case "6":
-                        break;
+                        {
+                            break;
+                        }
                     case "7":
-                        break;
+                        {
+                            break;
+                        }
                     case "8":
-                        break;
+                        {
+                            break;
+                        }
                     case "9":
-                        break;
+                        {
+                            break;
+                        }
                     case "10":
                         foreach (var p in patients)
                         {
