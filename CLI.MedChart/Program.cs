@@ -67,7 +67,9 @@ namespace CLI.MedChart
                         }
                     case "2":
                         {
+                            Console.WriteLine();
                             patients.ForEach(Console.WriteLine);
+                            Console.WriteLine();
                             Console.WriteLine("Enter the ID of the patient to delete: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
@@ -110,7 +112,9 @@ namespace CLI.MedChart
                         }
                     case "5":
                         {
+                            Console.WriteLine();
                             physicians.ForEach(Console.WriteLine);
+                            Console.WriteLine();
                             Console.WriteLine("Enter the ID of the physician to delete: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
@@ -132,7 +136,9 @@ namespace CLI.MedChart
                         }
                     case "8":
                         {
+                            Console.WriteLine();
                             appointments.ForEach(Console.WriteLine);
+                            Console.WriteLine();
                             Console.WriteLine("Enter the ID of the appointment to delete: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
