@@ -83,6 +83,34 @@ namespace CLI.MedChart
                         }
                     case "3":
                         {
+                            Console.WriteLine();
+                            patients.ForEach(Console.WriteLine);
+                            Console.WriteLine();
+                            Console.WriteLine("Enter the ID of the patient to update: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var patientToUpdate = patients
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
+                                if (patientToUpdate != null)
+                                {
+                                    Console.WriteLine("Enter Name: ");
+                                    patientToUpdate.Name = Console.ReadLine();
+                                    Console.WriteLine("Enter Date of Birth (YYYY/MM/DD): ");
+                                    patientToUpdate.DateOfBirth = Console.ReadLine();
+                                    Console.WriteLine("Enter Address: ");
+                                    patientToUpdate.Address = Console.ReadLine();
+                                    Console.WriteLine("Enter Race: ");
+                                    patientToUpdate.Race = Console.ReadLine();
+                                    Console.WriteLine("Ender Gender: ");
+                                    patientToUpdate.Gender = Console.ReadLine();
+                                    Console.WriteLine("Enter Diagnoses: ");
+                                    patientToUpdate.Diagnoses = Console.ReadLine();
+                                    Console.WriteLine("Enter Prescriptions: ");
+                                    patientToUpdate.Prescriptions = Console.ReadLine();
+                                }
+                            }
                             break;
                         }
                     case "4":
@@ -128,6 +156,29 @@ namespace CLI.MedChart
                         }
                     case "6":
                         {
+                            Console.WriteLine();
+                            physicians.ForEach(Console.WriteLine);
+                            Console.WriteLine();
+                            Console.WriteLine("Enter the ID of the physician to update: ");
+                            var selection = Console.ReadLine();
+                            if (int.TryParse(selection, out int intSelection))
+                            {
+                                var physicianToUpdate = physicians
+                                    .Where(p => p != null)
+                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
+
+                                if (physicianToUpdate != null)
+                                {
+                                    Console.WriteLine("Enter Name: ");
+                                    physicianToUpdate.Name = Console.ReadLine();
+                                    Console.WriteLine("Enter Licence Number: ");
+                                    physicianToUpdate.LicenceNumber = Console.ReadLine();
+                                    Console.WriteLine("Enter Graduation Date (YYYY/MM/DD): ");
+                                    physicianToUpdate.GraduationDate = Console.ReadLine();
+                                    Console.WriteLine("Enter Specializations: ");
+                                    physicianToUpdate.Specializations = Console.ReadLine();
+                                }
+                            }
                             break;
                         }
                     case "7":
