@@ -7,7 +7,7 @@
         public Physician? Physician { get; set; }
         public int Hour { get; set; }
         public int Minute { get; set; }
-        public int Day { get; set; }
+        public string? Day { get; set; }
 
         public override string ToString()
         {

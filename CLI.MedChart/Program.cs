@@ -237,6 +237,45 @@ namespace CLI.MedChart
                                 break;
                             }
 
+                            Console.WriteLine("Enter day of appointment: ");
+                            var dayInput = Console.ReadLine();
+                            switch (dayInput)
+                            {
+                                case "Monday":
+                                case "monday":
+                                case "Mon":
+                                case "mon":
+                                    appointment.Day = "Monday";
+                                    break;
+                                case "Tuesday":
+                                case "tuesday":
+                                case "Tue":
+                                case "tue":
+                                    appointment.Day = "Tuesday";
+                                    break;
+                                case "Wednesday":
+                                case "wednesday":
+                                case "Wed":
+                                case "wed":
+                                    appointment.Day = "Wednesday";
+                                    break;
+                                case "Thursday":
+                                case "thursday":
+                                case "Thu":
+                                case "thu":
+                                    appointment.Day = "Thursday";
+                                    break;
+                                case "Friday":
+                                case "friday":
+                                case "Fri":
+                                case "fri":
+                                    appointment.Day = "Friday";
+                                    break;
+                                default:
+                                    Console.WriteLine("Invalid day input. Appointment creation aborted.");
+                                    break;
+                            }
+
                             var maxId = -1;
                             if (appointments.Any())
                             {
