@@ -36,13 +36,64 @@ namespace CLI.MedChart
                 switch (userChoice)
                 {
                     case "1":
-                        break;
+                        {
+                            var patient = new Patient();
+                            Console.WriteLine("Enter Name: ");
+                            patient.Name = Console.ReadLine();
+                            Console.WriteLine("Enter Date of Birth (YYYY/MM/DD): ");
+                            patient.DateOfBirth = Console.ReadLine();
+                            Console.WriteLine("Enter Address: ");
+                            patient.Address = Console.ReadLine();
+                            Console.WriteLine("Enter Race: ");
+                            patient.Race = Console.ReadLine();
+                            Console.WriteLine("Ender Gender: ");
+                            patient.Gender = Console.ReadLine();
+                            Console.WriteLine("Enter Diagnoses: ");
+                            patient.Diagnoses = Console.ReadLine();
+                            Console.WriteLine("Enter Prescriptions: ");
+                            patient.Prescriptions = Console.ReadLine();
+
+                            var maxId = -1;
+                            if (patients.Any())
+                            {
+                                maxId = patients.Select(p => p?.Id ?? -1).Max();
+                            } else
+                            {
+                                maxId = 0;
+                            }
+                            patient.Id = ++maxId;
+                            patients.Add(patient);
+                            break;
+                        }
                     case "2":
                         break;
                     case "3":
                         break;
                     case "4":
-                        break;
+                        {
+                            var physician = new Physician();
+                            Console.WriteLine("Enter Name: ");
+                            physician.Name = Console.ReadLine();
+                            Console.WriteLine("Enter Licence Number: ");
+                            physician.LicenceNumber = Console.ReadLine();
+                            Console.WriteLine("Enter Graduation Date (YYYY/MM/DD): ");
+                            physician.GraduationDate = Console.ReadLine();
+                            Console.WriteLine("Enter Specializations: ");
+                            physician.Specializations = Console.ReadLine();
+
+                            var maxId = -1;
+                            if (physicians.Any())
+                            {
+                                maxId = physicians.Select(p => p?.Id ?? -1).Max();
+                            }
+                            else
+                            {
+                                maxId = 0;
+                            }
+                            physician.Id = ++maxId;
+                            physicians.Add(physician);
+                            break;
+                        }
                     case "5":
                         break;
                     case "6":
@@ -54,10 +105,22 @@ namespace CLI.MedChart
                     case "9":
                         break;
                     case "10":
+                        foreach (var p in patients)
+                        {
+                            Console.WriteLine(p);
+                        }
                         break;
                     case "11":
+                        foreach (var p in physicians)
+                        {
+                            Console.WriteLine(p);
+                        }
                         break;
                     case "12":
+                        foreach (var a in appointments)
+                        {
+                            Console.WriteLine(a);
+                        }
                         break;
                     case "13":
                         cont = false;
