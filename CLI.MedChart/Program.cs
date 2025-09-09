@@ -271,10 +271,120 @@ namespace CLI.MedChart
                                 case "fri":
                                     appointment.Day = "Friday";
                                     break;
+                                case "Saturday":
+                                case "saturday":
+                                case "Sat":
+                                case "sat":
+                                case "Sunday":
+                                case "sunday":
+                                case "Sun":
+                                case "sun":
+                                    Console.WriteLine("Appointments cannot be scheduled on weekends." +
+                                        "Appointment creation aborted.");
+                                    break;
                                 default:
                                     Console.WriteLine("Invalid day input. Appointment creation aborted.");
                                     break;
                             }
+
+                            Console.WriteLine("Enter AM or PM of appointment: ");
+                            var ampmInput = Console.ReadLine();
+                            switch (ampmInput)
+                            {
+                                case "AM":
+                                case "am":
+                                case "Am":
+                                case "aM":
+                                    appointment.ampm = "AM";
+                                    break;
+                                case "PM":
+                                case "pm":
+                                case "Pm":
+                                case "pM":
+                                    appointment.ampm = "PM";
+                                    break;
+                                default:
+                                    Console.WriteLine("Invalid AM/PM input. Appointment creation aborted.");
+                                    break;
+                            }
+
+                            Console.WriteLine("Enter hour of appointment (1-12): ");
+                            var hourInput = Console.ReadLine();
+                            
+                            if (int.TryParse(hourInput, out int hour))
+                            {
+                                if (appointment.ampm == "AM")
+                                {
+                                    if (hour < 8 || hour > 11)
+                                    {
+                                        Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        appointment.Hour = hour;
+                                    }
+                                }
+                                else if (appointment.ampm == "PM")
+                                {
+                                    if (hour == 12)
+                                    {
+                                        appointment.Hour = hour;
+                                    }
+                                    else if (hour < 1 || hour > 5)
+                                    {
+                                        Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        appointment.Hour = hour;
+                                    }
+                                } else
+                                {
+                                    Console.WriteLine("Invalid. Process aborted.");
+                                    break;
+                                }
+                            }
+
+                            Console.WriteLine("Enter minute of appointment (0-59): ");
+                            var minuteInput = Console.ReadLine();
+                            if (int.TryParse(minuteInput, out int minute))
+                            {
+                                if (minute < 0 || minute > 59)
+                                {
+                                    Console.WriteLine("Invalid minute. Appointment creation aborted.");
+                                    break;
+                                }
+                                else
+                                {
+                                    appointment.Minute = minute;
+                                }
+                            }
+
+                            // checking for double booking
+
+                            foreach (var a in appointments)
+                            {
+                                if (a != null &&
+                                    a.Physician != null &&
+                                    appointment.Physician != null &&
+                                    a.Physician.Id == appointment.Physician.Id &&
+                                    a.Day == appointment.Day) {
+                                        
+                                        if ((a.Hour == appointment.Hour) ||
+                                            (a.Hour == appointment.Hour - 1 && a.Minute > appointment.Minute) ||
+                                            (a.Hour == appointment.Hour + 1 && a.Minute < appointment.Minute)) {
+
+                                            Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
+                                            break;
+
+                                        }
+
+                                }
+                            }
+
+                            // end implementation to copy to case 9
 
                             var maxId = -1;
                             if (appointments.Any())
@@ -320,7 +430,209 @@ namespace CLI.MedChart
                                 if (appointmentToUpdate != null)
                                 {
                                     // TODO: UPDATE LOGIC PULLING FROM CREATION LOGIC
-                                    Console.WriteLine("Feature not yet implemented.");
+
+                                    Console.WriteLine();
+                                    patients.ForEach(Console.WriteLine);
+                                    Console.WriteLine();
+                                    Console.WriteLine("Ender Patient ID: ");
+                                    var patientIdInput = Console.ReadLine();
+                                    if (int.TryParse(patientIdInput, out int patientId))
+                                    {
+                                        var patient = patients
+                                            .Where(p => p != null)
+                                            .FirstOrDefault(p => (p?.Id ?? -1) == patientId);
+                                        if (patient != null)
+                                        {
+                                            appointmentToUpdate.Patient = patient;
+                                        }
+                                        else
+                                        {
+                                            Console.WriteLine("Patient not found. Appointment creation aborted.");
+                                            break;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Invalid Patient ID. Appointment creation aborted.");
+                                        break;
+                                    }
+
+                                    Console.WriteLine();
+                                    physicians.ForEach(Console.WriteLine);
+                                    Console.WriteLine();
+                                    Console.WriteLine("Ender Physician ID: ");
+                                    var physicianIdInput = Console.ReadLine();
+                                    if (int.TryParse(physicianIdInput, out int physicianId))
+                                    {
+                                        var physician = physicians
+                                            .Where(p => p != null)
+                                            .FirstOrDefault(p => (p?.Id ?? -1) == physicianId);
+                                        if (physician != null)
+                                        {
+                                            appointmentToUpdate.Physician = physician;
+                                        }
+                                        else
+                                        {
+                                            Console.WriteLine("Physician not found. Appointment creation aborted.");
+                                            break;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Invalid Physician ID. Appointment creation aborted.");
+                                        break;
+                                    }
+
+                                    Console.WriteLine("Enter day of appointment: ");
+                                    var dayInput = Console.ReadLine();
+                                    switch (dayInput)
+                                    {
+                                        case "Monday":
+                                        case "monday":
+                                        case "Mon":
+                                        case "mon":
+                                            appointmentToUpdate.Day = "Monday";
+                                            break;
+                                        case "Tuesday":
+                                        case "tuesday":
+                                        case "Tue":
+                                        case "tue":
+                                            appointmentToUpdate.Day = "Tuesday";
+                                            break;
+                                        case "Wednesday":
+                                        case "wednesday":
+                                        case "Wed":
+                                        case "wed":
+                                            appointmentToUpdate.Day = "Wednesday";
+                                            break;
+                                        case "Thursday":
+                                        case "thursday":
+                                        case "Thu":
+                                        case "thu":
+                                            appointmentToUpdate.Day = "Thursday";
+                                            break;
+                                        case "Friday":
+                                        case "friday":
+                                        case "Fri":
+                                        case "fri":
+                                            appointmentToUpdate.Day = "Friday";
+                                            break;
+                                        case "Saturday":
+                                        case "saturday":
+                                        case "Sat":
+                                        case "sat":
+                                        case "Sunday":
+                                        case "sunday":
+                                        case "Sun":
+                                        case "sun":
+                                            Console.WriteLine("Appointments cannot be scheduled on weekends." +
+                                                "Appointment creation aborted.");
+                                            break;
+                                        default:
+                                            Console.WriteLine("Invalid day input. Appointment creation aborted.");
+                                            break;
+                                    }
+
+                                    Console.WriteLine("Enter AM or PM of appointment: ");
+                                    var ampmInput = Console.ReadLine();
+                                    switch (ampmInput)
+                                    {
+                                        case "AM":
+                                        case "am":
+                                        case "Am":
+                                        case "aM":
+                                            appointmentToUpdate.ampm = "AM";
+                                            break;
+                                        case "PM":
+                                        case "pm":
+                                        case "Pm":
+                                        case "pM":
+                                            appointmentToUpdate.ampm = "PM";
+                                            break;
+                                        default:
+                                            Console.WriteLine("Invalid AM/PM input. Appointment creation aborted.");
+                                            break;
+                                    }
+
+                                    Console.WriteLine("Enter hour of appointment (1-12): ");
+                                    var hourInput = Console.ReadLine();
+
+                                    if (int.TryParse(hourInput, out int hour))
+                                    {
+                                        if (appointmentToUpdate.ampm == "AM")
+                                        {
+                                            if (hour < 8 || hour > 11)
+                                            {
+                                                Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                                break;
+                                            }
+                                            else
+                                            {
+                                                appointmentToUpdate.Hour = hour;
+                                            }
+                                        }
+                                        else if (appointmentToUpdate.ampm == "PM")
+                                        {
+                                            if (hour == 12)
+                                            {
+                                                appointmentToUpdate.Hour = hour;
+                                            }
+                                            else if (hour < 1 || hour > 5)
+                                            {
+                                                Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                                break;
+                                            }
+                                            else
+                                            {
+                                                appointmentToUpdate.Hour = hour;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            Console.WriteLine("Invalid. Process aborted.");
+                                            break;
+                                        }
+                                    }
+
+                                    Console.WriteLine("Enter minute of appointment (0-59): ");
+                                    var minuteInput = Console.ReadLine();
+                                    if (int.TryParse(minuteInput, out int minute))
+                                    {
+                                        if (minute < 0 || minute > 59)
+                                        {
+                                            Console.WriteLine("Invalid minute. Appointment creation aborted.");
+                                            break;
+                                        }
+                                        else
+                                        {
+                                            appointmentToUpdate.Minute = minute;
+                                        }
+                                    }
+
+                                    // checking for double booking
+
+                                    foreach (var a in appointments)
+                                    {
+                                        if (a != null &&
+                                            a.Physician != null &&
+                                            appointmentToUpdate.Physician != null &&
+                                            a.Physician.Id == appointmentToUpdate.Physician.Id &&
+                                            a.Day == appointmentToUpdate.Day)
+                                        {
+
+                                            if ((a.Hour == appointmentToUpdate.Hour) ||
+                                                (a.Hour == appointmentToUpdate.Hour - 1 && a.Minute > appointmentToUpdate.Minute) ||
+                                                (a.Hour == appointmentToUpdate.Hour + 1 && a.Minute < appointmentToUpdate.Minute))
+                                            {
+
+                                                Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
+                                                break;
+
+                                            }
+
+                                        }
+                                    }
+
                                 }
                             }
                             break;
