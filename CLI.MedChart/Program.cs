@@ -35,7 +35,7 @@ namespace CLI.MedChart
 
                 switch (userChoice)
                 {
-                    case "1":
+                    case "1": // create patient
                         {
                             var patient = new Patient();
                             Console.WriteLine("Enter Name: ");
@@ -65,7 +65,7 @@ namespace CLI.MedChart
                             patients.Add(patient);
                             break;
                         }
-                    case "2":
+                    case "2": // delete patient 
                         {
                             Console.WriteLine();
                             patients.ForEach(Console.WriteLine);
@@ -81,7 +81,7 @@ namespace CLI.MedChart
                             }
                             break;
                         }
-                    case "3":
+                    case "3": // update patient
                         {
                             Console.WriteLine();
                             patients.ForEach(Console.WriteLine);
@@ -113,7 +113,7 @@ namespace CLI.MedChart
                             }
                             break;
                         }
-                    case "4":
+                    case "4": // create physician
                         {
                             var physician = new Physician();
                             Console.WriteLine("Enter Name: ");
@@ -138,7 +138,7 @@ namespace CLI.MedChart
                             physicians.Add(physician);
                             break;
                         }
-                    case "5":
+                    case "5": // delete physician
                         {
                             Console.WriteLine();
                             physicians.ForEach(Console.WriteLine);
@@ -154,7 +154,7 @@ namespace CLI.MedChart
                             }
                             break;
                         }
-                    case "6":
+                    case "6": // update physician
                         {
                             Console.WriteLine();
                             physicians.ForEach(Console.WriteLine);
@@ -181,10 +181,12 @@ namespace CLI.MedChart
                             }
                             break;
                         }
-                    case "7":
+                    case "7": // create appointment
                         {
                             var appointment = new Appointment();
-                            // TODO: Implement logic, add to end of case 9
+
+                            // APPOINTMENT CREATION LOGIC
+
                             Console.WriteLine();
                             patients.ForEach(Console.WriteLine);
                             Console.WriteLine();
@@ -237,6 +239,8 @@ namespace CLI.MedChart
                                 break;
                             }
 
+                            // Day (appointments only on Monday-Friday)
+
                             Console.WriteLine("Enter day of appointment: ");
                             var dayInput = Console.ReadLine();
                             switch (dayInput)
@@ -279,8 +283,7 @@ namespace CLI.MedChart
                                 case "sunday":
                                 case "Sun":
                                 case "sun":
-                                    Console.WriteLine("Appointments cannot be scheduled on weekends." +
-                                        "Appointment creation aborted.");
+                                    Console.WriteLine("Appointments cannot be scheduled on weekends. Appointment creation aborted.");
                                     break;
                                 default:
                                     Console.WriteLine("Invalid day input. Appointment creation aborted.");
@@ -307,6 +310,8 @@ namespace CLI.MedChart
                                     Console.WriteLine("Invalid AM/PM input. Appointment creation aborted.");
                                     break;
                             }
+
+                            // hour of appointment. Only 8 AM to 5 PM allowed.
 
                             Console.WriteLine("Enter hour of appointment (1-12): ");
                             var hourInput = Console.ReadLine();
@@ -346,7 +351,7 @@ namespace CLI.MedChart
                                     break;
                                 }
                             }
-
+                            // minute of appointment
                             Console.WriteLine("Enter minute of appointment (0-59): ");
                             var minuteInput = Console.ReadLine();
                             if (int.TryParse(minuteInput, out int minute))
@@ -354,6 +359,11 @@ namespace CLI.MedChart
                                 if (minute < 0 || minute > 59)
                                 {
                                     Console.WriteLine("Invalid minute. Appointment creation aborted.");
+                                    break;
+                                }
+                                else if (hour == 5 && minute > 0)
+                                {
+                                    Console.WriteLine("Invalid. Appointments cannot be made after 5:00 PM. Aborted.");
                                     break;
                                 }
                                 else
