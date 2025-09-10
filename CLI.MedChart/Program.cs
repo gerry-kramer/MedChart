@@ -613,6 +613,11 @@ namespace CLI.MedChart
                                             Console.WriteLine("Invalid minute. Appointment creation aborted.");
                                             break;
                                         }
+                                        else if (hour == 5 && minute > 0)
+                                        {
+                                            Console.WriteLine("Invalid. Appointments cannot be made after 5:00 PM. Aborted.");
+                                            break;
+                                        }
                                         else
                                         {
                                             appointmentToUpdate.Minute = minute;
