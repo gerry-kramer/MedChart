@@ -3,6 +3,7 @@
 
 using Library.MedChart.Models;
 using System;
+using System.Security.Cryptography.X509Certificates;
 
 namespace CLI.MedChart
 {
@@ -323,6 +324,7 @@ namespace CLI.MedChart
                                     if (hour < 8 || hour > 11)
                                     {
                                         Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                        appointment.Hour = -1;
                                         break;
                                     }
                                     else
@@ -339,6 +341,7 @@ namespace CLI.MedChart
                                     else if (hour < 1 || hour > 5)
                                     {
                                         Console.WriteLine("Invalid hour. Appointments may only be from 8 AM to 5 PM. Aborted.");
+                                        appointment.Hour = -1;
                                         break;
                                     }
                                     else
@@ -348,6 +351,7 @@ namespace CLI.MedChart
                                 } else
                                 {
                                     Console.WriteLine("Invalid. Process aborted.");
+                                    appointment.Hour = -1;
                                     break;
                                 }
                             }
@@ -359,11 +363,13 @@ namespace CLI.MedChart
                                 if (minute < 0 || minute > 59)
                                 {
                                     Console.WriteLine("Invalid minute. Appointment creation aborted.");
+                                    appointment.Minute = -1;
                                     break;
                                 }
                                 else if (hour == 5 && minute > 0)
                                 {
                                     Console.WriteLine("Invalid. Appointments cannot be made after 5:00 PM. Aborted.");
+                                    appointment.Minute = -1;
                                     break;
                                 }
                                 else
@@ -387,6 +393,8 @@ namespace CLI.MedChart
                                             (a.Hour == appointment.Hour + 1 && a.Minute < appointment.Minute)) {
 
                                             Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
+                                            appointment.Hour = -1;
+                                            appointment.Minute = -1;
                                             break;
 
                                         }
@@ -396,17 +404,35 @@ namespace CLI.MedChart
 
                             // end implementation to copy to case 9
 
-                            var maxId = -1;
-                            if (appointments.Any())
+                            
+
+                            if (appointment.Patient == null ||
+                                appointment.Physician == null ||
+                                appointment.Day == null ||
+                                appointment.ampm == null ||
+                                appointment.Hour == -1 ||
+                                appointment.Minute == -1)
                             {
-                                maxId = appointments.Select(a => a?.Id ?? -1).Max();
-                            }
-                            else
+                                Console.WriteLine("Appointment creation failed due to missing information.");
+                                break;
+                            } else
                             {
-                                maxId = 0;
+                                var maxId = -1;
+                                if (appointments.Any())
+                                {
+                                    maxId = appointments.Select(a => a?.Id ?? -1).Max();
+                                }
+                                else
+                                {
+                                    maxId = 0;
+                                }
+                                appointment.Id = ++maxId;
+
+                                appointments.Add(appointment);
                             }
-                            appointment.Id = ++maxId;
-                            appointments.Add(appointment);
+
+
+                                
                             break;
                         }
                     case "8":
@@ -437,9 +463,18 @@ namespace CLI.MedChart
                                 var appointmentToUpdate = appointments
                                     .Where(a => a != null)
                                     .FirstOrDefault(a => (a?.Id ?? -1) == intSelection);
-                                if (appointmentToUpdate != null)
-                                {
+                                if (appointmentToUpdate != null) {
+
                                     // TODO: UPDATE LOGIC PULLING FROM CREATION LOGIC
+
+
+
+                                    Patient? newPatient = null;
+                                    Physician? newPhysician = null;
+                                    string? newAMPM = null;
+                                    string? newDay = null;
+                                    int newHour = -1;
+                                    int newMinute = -1;
 
                                     Console.WriteLine();
                                     patients.ForEach(Console.WriteLine);
@@ -453,7 +488,7 @@ namespace CLI.MedChart
                                             .FirstOrDefault(p => (p?.Id ?? -1) == patientId);
                                         if (patient != null)
                                         {
-                                            appointmentToUpdate.Patient = patient;
+                                            newPatient = patient;
                                         }
                                         else
                                         {
@@ -479,7 +514,7 @@ namespace CLI.MedChart
                                             .FirstOrDefault(p => (p?.Id ?? -1) == physicianId);
                                         if (physician != null)
                                         {
-                                            appointmentToUpdate.Physician = physician;
+                                            newPhysician = physician;
                                         }
                                         else
                                         {
@@ -501,31 +536,31 @@ namespace CLI.MedChart
                                         case "monday":
                                         case "Mon":
                                         case "mon":
-                                            appointmentToUpdate.Day = "Monday";
+                                            newDay = "Monday";
                                             break;
                                         case "Tuesday":
                                         case "tuesday":
                                         case "Tue":
                                         case "tue":
-                                            appointmentToUpdate.Day = "Tuesday";
+                                            newDay = "Tuesday";
                                             break;
                                         case "Wednesday":
                                         case "wednesday":
                                         case "Wed":
                                         case "wed":
-                                            appointmentToUpdate.Day = "Wednesday";
+                                            newDay = "Wednesday";
                                             break;
                                         case "Thursday":
                                         case "thursday":
                                         case "Thu":
                                         case "thu":
-                                            appointmentToUpdate.Day = "Thursday";
+                                            newDay = "Thursday";
                                             break;
                                         case "Friday":
                                         case "friday":
                                         case "Fri":
                                         case "fri":
-                                            appointmentToUpdate.Day = "Friday";
+                                            newDay = "Friday";
                                             break;
                                         case "Saturday":
                                         case "saturday":
@@ -551,13 +586,13 @@ namespace CLI.MedChart
                                         case "am":
                                         case "Am":
                                         case "aM":
-                                            appointmentToUpdate.ampm = "AM";
+                                            newAMPM = "AM";
                                             break;
                                         case "PM":
                                         case "pm":
                                         case "Pm":
                                         case "pM":
-                                            appointmentToUpdate.ampm = "PM";
+                                            newAMPM = "PM";
                                             break;
                                         default:
                                             Console.WriteLine("Invalid AM/PM input. Appointment creation aborted.");
@@ -569,7 +604,7 @@ namespace CLI.MedChart
 
                                     if (int.TryParse(hourInput, out int hour))
                                     {
-                                        if (appointmentToUpdate.ampm == "AM")
+                                        if (newAMPM == "AM")
                                         {
                                             if (hour < 8 || hour > 11)
                                             {
@@ -578,14 +613,14 @@ namespace CLI.MedChart
                                             }
                                             else
                                             {
-                                                appointmentToUpdate.Hour = hour;
+                                                newHour = hour;
                                             }
                                         }
-                                        else if (appointmentToUpdate.ampm == "PM")
+                                        else if (newAMPM == "PM")
                                         {
                                             if (hour == 12)
                                             {
-                                                appointmentToUpdate.Hour = hour;
+                                                newHour = hour;
                                             }
                                             else if (hour < 1 || hour > 5)
                                             {
@@ -594,7 +629,7 @@ namespace CLI.MedChart
                                             }
                                             else
                                             {
-                                                appointmentToUpdate.Hour = hour;
+                                                newHour = hour;
                                             }
                                         }
                                         else
@@ -620,7 +655,7 @@ namespace CLI.MedChart
                                         }
                                         else
                                         {
-                                            appointmentToUpdate.Minute = minute;
+                                            newMinute = minute;
                                         }
                                     }
 
@@ -630,14 +665,14 @@ namespace CLI.MedChart
                                     {
                                         if (a != null &&
                                             a.Physician != null &&
-                                            appointmentToUpdate.Physician != null &&
-                                            a.Physician.Id == appointmentToUpdate.Physician.Id &&
-                                            a.Day == appointmentToUpdate.Day)
+                                            newPhysician != null &&
+                                            a.Physician.Id == newPhysician.Id &&
+                                            a.Day == newDay)
                                         {
 
-                                            if ((a.Hour == appointmentToUpdate.Hour) ||
-                                                (a.Hour == appointmentToUpdate.Hour - 1 && a.Minute > appointmentToUpdate.Minute) ||
-                                                (a.Hour == appointmentToUpdate.Hour + 1 && a.Minute < appointmentToUpdate.Minute))
+                                            if ((a.Hour == newHour) ||
+                                                (a.Hour == newHour - 1 && a.Minute > newMinute) ||
+                                                (a.Hour == newHour + 1 && a.Minute < newMinute))
                                             {
 
                                                 Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
@@ -646,6 +681,22 @@ namespace CLI.MedChart
                                             }
 
                                         }
+                                    }
+
+                                    if (newPatient == null || newPhysician == null || 
+                                        newDay == null || newAMPM == null || 
+                                        newHour == -1 || newMinute == -1)
+                                    {
+                                        Console.WriteLine("Appointment update aborted. One or more fields are invalid.");
+                                        break;
+                                    } else
+                                    {
+                                        appointmentToUpdate.Patient = newPatient;
+                                        appointmentToUpdate.Physician = newPhysician;
+                                        appointmentToUpdate.Day = newDay;
+                                        appointmentToUpdate.ampm = newAMPM;
+                                        appointmentToUpdate.Hour = newHour;
+                                        appointmentToUpdate.Minute = newMinute;
                                     }
 
                                 }
