@@ -676,6 +676,8 @@ namespace CLI.MedChart
                                             {
 
                                                 Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
+                                                newHour = -1;
+                                                newMinute = -1;
                                                 break;
 
                                             }
