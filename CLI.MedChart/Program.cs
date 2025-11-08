@@ -18,9 +18,9 @@ namespace CLI.MedChart
             //var physicianService = new PhysicianService();
             //var appointmentService = new AppointmentService();
             // BEGIN to comment out later
-            List<Patient?> patients = new List<Patient?>();
-            List<Physician?> physicians = new List<Physician?>();
-            List<Appointment?> appointments = new List<Appointment?>();
+            //List<Patient?> patients = new List<Patient?>();
+            //List<Physician?> physicians = new List<Physician?>();
+            //List<Appointment?> appointments = new List<Appointment?>();
             // END to comment out later
             bool cont = true;
             do
@@ -78,7 +78,7 @@ namespace CLI.MedChart
                             {
                                 // lets the service handle lookup + removal
                                 PatientService.Current.Delete(intSelection);
-                                Console.WriteLine("Patient deleted (assuming ID existed).");
+                                Console.WriteLine("Patient deleted assuming ID existed.");
                             }
                             else
                             {
@@ -176,7 +176,7 @@ namespace CLI.MedChart
                             {
                                 // lets the service handle lookup + removal
                                 PhysicianService.Current.Delete(intSelection);
-                                Console.WriteLine("Physician deleted (if ID existed).");
+                                Console.WriteLine("Physician deleted assuming ID existed.");
                             }
                             else
                             {
@@ -234,15 +234,16 @@ namespace CLI.MedChart
                             // APPOINTMENT CREATION LOGIC
 
                             Console.WriteLine();
-                            patients.ForEach(Console.WriteLine);
+                            PatientService.Current.Patients.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Ender Patient ID: ");
                             var patientIdInput = Console.ReadLine();
                             if (int.TryParse(patientIdInput, out int patientId))
                             {
-                                var patient = patients
+                                var patient = PatientService.Current.Patients
                                     .Where(p => p != null)
                                     .FirstOrDefault(p => (p?.Id ?? -1) == patientId);
+
                                 if (patient != null)
                                 {
                                     appointment.Patient = patient;
@@ -260,13 +261,13 @@ namespace CLI.MedChart
                             }
 
                             Console.WriteLine();
-                            physicians.ForEach(Console.WriteLine);
+                            PhysicianService.Current.Physicians.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Ender Physician ID: ");
                             var physicianIdInput = Console.ReadLine();
                             if (int.TryParse(physicianIdInput, out int physicianId))
                             {
-                                var physician = physicians
+                                var physician = PhysicianService.Current.Physicians
                                     .Where(p => p != null)
                                     .FirstOrDefault(p => (p?.Id ?? -1) == physicianId);
                                 if (physician != null)
@@ -425,7 +426,7 @@ namespace CLI.MedChart
 
                             // checking for double booking
 
-                            foreach (var a in appointments)
+                            foreach (var a in AppointmentService.Current.Appointments)
                             {
                                 if (a != null &&
                                     a.Physician != null &&
@@ -462,57 +463,46 @@ namespace CLI.MedChart
                                 break;
                             } else
                             {
-                                var maxId = -1;
-                                if (appointments.Any())
-                                {
-                                    maxId = appointments.Select(a => a?.Id ?? -1).Max();
-                                }
-                                else
-                                {
-                                    maxId = 0;
-                                }
-                                appointment.Id = ++maxId;
-
-                                appointments.Add(appointment);
+                                AppointmentService.Current.AddOrUpdate(appointment);
+                                Console.WriteLine("Appointment created.");
                             }
 
-
-                                
                             break;
                         }
                     case "8":
                         {
                             Console.WriteLine();
-                            appointments.ForEach(Console.WriteLine);
+                            AppointmentService.Current.Appointments.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the appointment to delete: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var appointmentToDelete = appointments
-                                    .Where(a => a != null)
-                                    .FirstOrDefault(a => (a?.Id ?? -1) == intSelection);
-                                appointments.Remove(appointmentToDelete);
+                                // let the service handle lookup + removal
+                                AppointmentService.Current.Delete(intSelection);
+                                Console.WriteLine("Appointment deleted assuming ID existed.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid ID.");
                             }
                             break;
                         }
                     case "9":
                         {
                             Console.WriteLine();
-                            appointments.ForEach(Console.WriteLine);
+                            AppointmentService.Current.Appointments.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the appointment to update: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var appointmentToUpdate = appointments
+                                var appointmentToUpdate = AppointmentService.Current.Appointments
                                     .Where(a => a != null)
                                     .FirstOrDefault(a => (a?.Id ?? -1) == intSelection);
                                 if (appointmentToUpdate != null) {
 
-                                    // TODO: UPDATE LOGIC PULLING FROM CREATION LOGIC
-
-
+                                    
 
                                     Patient? newPatient = null;
                                     Physician? newPhysician = null;
@@ -522,13 +512,13 @@ namespace CLI.MedChart
                                     int newMinute = -1;
 
                                     Console.WriteLine();
-                                    patients.ForEach(Console.WriteLine);
+                                    PatientService.Current.Patients.ForEach(Console.WriteLine);
                                     Console.WriteLine();
                                     Console.WriteLine("Ender Patient ID: ");
                                     var patientIdInput = Console.ReadLine();
                                     if (int.TryParse(patientIdInput, out int patientId))
                                     {
-                                        var patient = patients
+                                        var patient = PatientService.Current.Patients
                                             .Where(p => p != null)
                                             .FirstOrDefault(p => (p?.Id ?? -1) == patientId);
                                         if (patient != null)
@@ -548,13 +538,13 @@ namespace CLI.MedChart
                                     }
 
                                     Console.WriteLine();
-                                    physicians.ForEach(Console.WriteLine);
+                                    PhysicianService.Current.Physicians.ForEach(Console.WriteLine);
                                     Console.WriteLine();
                                     Console.WriteLine("Ender Physician ID: ");
                                     var physicianIdInput = Console.ReadLine();
                                     if (int.TryParse(physicianIdInput, out int physicianId))
                                     {
-                                        var physician = physicians
+                                        var physician = PhysicianService.Current.Physicians
                                             .Where(p => p != null)
                                             .FirstOrDefault(p => (p?.Id ?? -1) == physicianId);
                                         if (physician != null)
@@ -706,7 +696,7 @@ namespace CLI.MedChart
 
                                     // checking for double booking
 
-                                    foreach (var a in appointments)
+                                    foreach (var a in AppointmentService.Current.Appointments)
                                     {
                                         if (a != null &&
                                             a.Physician != null &&
@@ -744,6 +734,10 @@ namespace CLI.MedChart
                                         appointmentToUpdate.ampm = newAMPM;
                                         appointmentToUpdate.Hour = newHour;
                                         appointmentToUpdate.Minute = newMinute;
+
+                                        AppointmentService.Current.AddOrUpdate(appointmentToUpdate);
+
+                                        Console.WriteLine("Appointment updated.");
                                     }
 
                                 }
@@ -768,7 +762,7 @@ namespace CLI.MedChart
                         break;
                     case "12":
                         Console.WriteLine();
-                        foreach (var a in appointments)
+                        foreach (var a in AppointmentService.Current.Appointments)
                         {
                             Console.WriteLine(a);
                         }
