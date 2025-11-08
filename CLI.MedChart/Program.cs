@@ -2,6 +2,7 @@
 // COP4870 Assignment 1 - MedChart (Medical Charting Application)
 
 using Library.MedChart.Models;
+using Library.MedChart.Services;
 using System;
 using System.Security.Cryptography.X509Certificates;
 
@@ -12,9 +13,15 @@ namespace CLI.MedChart
         static void Main(string[] args)
         {
             Console.WriteLine("Welcome to MedChart!");
+            
+            //var patientService = new PatientService();
+            //var physicianService = new PhysicianService();
+            //var appointmentService = new AppointmentService();
+            // BEGIN to comment out later
             List<Patient?> patients = new List<Patient?>();
             List<Physician?> physicians = new List<Physician?>();
             List<Appointment?> appointments = new List<Appointment?>();
+            // END to comment out later
             bool cont = true;
             do
             {
@@ -54,117 +61,139 @@ namespace CLI.MedChart
                             Console.WriteLine("Enter Prescriptions: ");
                             patient.Prescriptions = Console.ReadLine();
 
-                            var maxId = -1;
-                            if (patients.Any())
-                            {
-                                maxId = patients.Select(p => p?.Id ?? -1).Max();
-                            } else
-                            {
-                                maxId = 0;
-                            }
-                            patient.Id = ++maxId;
-                            patients.Add(patient);
+                            PatientService.Current.AddOrUpdate(patient);
+                            Console.WriteLine("Patient created.");
                             break;
                         }
                     case "2": // delete patient 
                         {
                             Console.WriteLine();
-                            patients.ForEach(Console.WriteLine);
+                            // display list
+                            PatientService.Current.Patients.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the patient to delete: ");
                             var selection = Console.ReadLine();
+
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var patientToDelete = patients
-                                    .Where(p => p != null)
-                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
-                                patients.Remove(patientToDelete);
+                                // lets the service handle lookup + removal
+                                PatientService.Current.Delete(intSelection);
+                                Console.WriteLine("Patient deleted (assuming ID existed).");
                             }
+                            else
+                            {
+                                Console.WriteLine("Invalid ID.");
+                            }
+
                             break;
                         }
                     case "3": // update patient
                         {
                             Console.WriteLine();
-                            patients.ForEach(Console.WriteLine);
+                            // display list
+                            PatientService.Current.Patients.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the patient to update: ");
                             var selection = Console.ReadLine();
+
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var patientToUpdate = patients
+                                // find the patient in the service list
+                                var patientToUpdate = PatientService.Current.Patients
                                     .Where(p => p != null)
                                     .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
+
                                 if (patientToUpdate != null)
                                 {
                                     Console.WriteLine("Enter Name: ");
                                     patientToUpdate.Name = Console.ReadLine();
+
                                     Console.WriteLine("Enter Date of Birth (YYYY/MM/DD): ");
                                     patientToUpdate.DateOfBirth = Console.ReadLine();
+
                                     Console.WriteLine("Enter Address: ");
                                     patientToUpdate.Address = Console.ReadLine();
+
                                     Console.WriteLine("Enter Race: ");
                                     patientToUpdate.Race = Console.ReadLine();
-                                    Console.WriteLine("Ender Gender: ");
+
+                                    Console.WriteLine("Enter Gender: ");
                                     patientToUpdate.Gender = Console.ReadLine();
+
                                     Console.WriteLine("Enter Diagnoses: ");
                                     patientToUpdate.Diagnoses = Console.ReadLine();
+
                                     Console.WriteLine("Enter Prescriptions: ");
                                     patientToUpdate.Prescriptions = Console.ReadLine();
+
+                                    PatientService.Current.AddOrUpdate(patientToUpdate);
+
+                                    Console.WriteLine("Patient updated.");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("No patient found with that ID.");
                                 }
                             }
+                            else
+                            {
+                                Console.WriteLine("Invalid ID.");
+                            }
+
                             break;
                         }
                     case "4": // create physician
                         {
                             var physician = new Physician();
+
                             Console.WriteLine("Enter Name: ");
                             physician.Name = Console.ReadLine();
+
                             Console.WriteLine("Enter Licence Number: ");
                             physician.LicenceNumber = Console.ReadLine();
+
                             Console.WriteLine("Enter Graduation Date (YYYY/MM/DD): ");
                             physician.GraduationDate = Console.ReadLine();
+
                             Console.WriteLine("Enter Specializations: ");
                             physician.Specializations = Console.ReadLine();
 
-                            var maxId = -1;
-                            if (physicians.Any())
-                            {
-                                maxId = physicians.Select(p => p?.Id ?? -1).Max();
-                            }
-                            else
-                            {
-                                maxId = 0;
-                            }
-                            physician.Id = ++maxId;
-                            physicians.Add(physician);
+                            // replaced the maxId / physicians.Add with service call
+                            PhysicianService.Current.AddOrUpdate(physician);
+
+                            Console.WriteLine("Physician created.");
                             break;
                         }
                     case "5": // delete physician
                         {
                             Console.WriteLine();
-                            physicians.ForEach(Console.WriteLine);
+                            // display list
+                            PhysicianService.Current.Physicians.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the physician to delete: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var physicianToDelete = physicians
-                                    .Where(p => p != null)
-                                    .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
-                                physicians.Remove(physicianToDelete);
+                                // lets the service handle lookup + removal
+                                PhysicianService.Current.Delete(intSelection);
+                                Console.WriteLine("Physician deleted (if ID existed).");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid ID.");
                             }
                             break;
                         }
                     case "6": // update physician
                         {
                             Console.WriteLine();
-                            physicians.ForEach(Console.WriteLine);
+                            PhysicianService.Current.Physicians.ForEach(Console.WriteLine);
                             Console.WriteLine();
                             Console.WriteLine("Enter the ID of the physician to update: ");
                             var selection = Console.ReadLine();
                             if (int.TryParse(selection, out int intSelection))
                             {
-                                var physicianToUpdate = physicians
+                                var physicianToUpdate = PhysicianService.Current.Physicians
                                     .Where(p => p != null)
                                     .FirstOrDefault(p => (p?.Id ?? -1) == intSelection);
 
@@ -172,13 +201,29 @@ namespace CLI.MedChart
                                 {
                                     Console.WriteLine("Enter Name: ");
                                     physicianToUpdate.Name = Console.ReadLine();
+
                                     Console.WriteLine("Enter Licence Number: ");
                                     physicianToUpdate.LicenceNumber = Console.ReadLine();
+
                                     Console.WriteLine("Enter Graduation Date (YYYY/MM/DD): ");
                                     physicianToUpdate.GraduationDate = Console.ReadLine();
+
                                     Console.WriteLine("Enter Specializations: ");
                                     physicianToUpdate.Specializations = Console.ReadLine();
+
+                                    // push the changes through the service
+                                    PhysicianService.Current.AddOrUpdate(physicianToUpdate);
+
+                                    Console.WriteLine("Physician updated.");
                                 }
+                                else
+                                {
+                                    Console.WriteLine("No physician found with that ID.");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid ID.");
                             }
                             break;
                         }
@@ -707,7 +752,7 @@ namespace CLI.MedChart
                         }
                     case "10":
                         Console.WriteLine();
-                        foreach (var p in patients)
+                        foreach (var p in PatientService.Current.Patients)
                         {
                             Console.WriteLine(p);
                         }
@@ -715,7 +760,7 @@ namespace CLI.MedChart
                         break;
                     case "11":
                         Console.WriteLine();
-                        foreach (var p in physicians)
+                        foreach (var p in PhysicianService.Current.Physicians)
                         {
                             Console.WriteLine(p);
                         }
