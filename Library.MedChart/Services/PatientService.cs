@@ -49,7 +49,7 @@ namespace Library.MedChart.Services
 
             if (patient.Id <= 0)
             {
-                // new patient → assign Id & add
+                // new patient: assign Id & add
                 var maxId = patients.Any()
                     ? patients.Where(p => p != null)
                               .Max(p => p!.Id)
@@ -60,7 +60,7 @@ namespace Library.MedChart.Services
             }
             else
             {
-                // existing patient → replace in list
+                // existing patient: replace in list
                 var patientToEdit = patients
                     .Where(p => p != null)
                     .FirstOrDefault(p => p!.Id == patient.Id);

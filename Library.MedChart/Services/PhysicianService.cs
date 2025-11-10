@@ -46,7 +46,7 @@ namespace Library.MedChart.Services
                 return null;
             }
 
-            if (physician.Id <= 0)
+            if (physician.Id <= 0) // assign Id and add
             {
                 var maxId = physicians.Any()
                     ? physicians.Where(p => p != null)
@@ -56,7 +56,7 @@ namespace Library.MedChart.Services
                 physician.Id = maxId + 1;
                 physicians.Add(physician);
             }
-            else
+            else // update existing and replace in list
             {
                 var physicianToEdit = physicians
                     .Where(p => p != null)
