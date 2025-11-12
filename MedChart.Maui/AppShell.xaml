@@ -14,8 +14,16 @@
         Route="MainPage" />
 
     <ShellContent
-        Title="Home"
+        Title="Physicians"
         ContentTemplate="{DataTemplate views:PhysiciansView}"
         Route="PhysiciansView" />
+
+    <ShellContent
+        Title="Physician Details"
+        ContentTemplate="{DataTemplate views:PhysicianDetailView}"
+        Route="PhysiciansDetail"
+        />
+
+
 
 </Shell>
