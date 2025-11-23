@@ -32,5 +32,24 @@ namespace MedChart.Maui.ViewModels
         {
             NotifyPropertyChanged(nameof(Physicians));
         }
+
+        private Physician? selectedPhysician;
+        public Physician? SelectedPhysician
+        {
+            get => selectedPhysician;
+            set
+            {
+                selectedPhysician = value;
+                NotifyPropertyChanged(nameof(SelectedPhysician));
+            }
+        }
+
+        public void DeleteSelected()
+        {
+            if (SelectedPhysician == null) return;
+            PhysicianService.Current.Delete(SelectedPhysician.Id);
+            SelectedPhysician = null;
+            Refresh();
+        }
     }
 }

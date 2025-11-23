@@ -41,6 +41,8 @@ namespace Library.MedChart.Services
             get { return physicians; }
         }
 
+        public Physician? SelectedForEdit { get; set; }
+
         public Physician? AddOrUpdate(Physician? physician)
         {
             if (physician == null)
