@@ -11,10 +11,11 @@
             HorizontalOptions="Center" />
 
         <ListView ItemsSource="{Binding Physicians}"
-                  />
+                  SelectedItem="{Binding SelectedPhysician, Mode=TwoWay}">
+        </ListView>
         <Button Text="Add Physician" Clicked="AddClicked"/>
-        <Button Text="Delete Physician"/>
-        <Button Text="Edit Physician"/>
+        <Button Text="Delete Physician" Clicked="DeleteClicked"/>
+        <Button Text="Edit Physician" Clicked="EditClicked"/>
         <Button Text="Go back" Clicked="CancelClicked"/>
     </VerticalStackLayout>
 </ContentPage>
