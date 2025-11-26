@@ -12,6 +12,11 @@
         {
             Shell.Current.GoToAsync("//PhysiciansView");
         }
+
+        private void ManagePatientsClicked(object sender, EventArgs e)
+        {
+            Shell.Current.GoToAsync("//PatientsView");
+        }
     }
 
 }

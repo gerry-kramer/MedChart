@@ -8,7 +8,7 @@
             Padding="30,0"
             Spacing="25">
             <Button Text="Manage Physicians" Clicked="ManagePhysiciansClicked"/>
-            <Button Text="Manage Patients" />
+            <Button Text="Manage Patients" Clicked="ManagePatientsClicked"/>
             <Button Text="Manage Appointments" />
         </VerticalStackLayout>
     </ScrollView>
