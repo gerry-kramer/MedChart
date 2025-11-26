@@ -24,6 +24,17 @@
         Route="PhysiciansDetail"
         />
 
+    <ShellContent
+        Title="Patients"
+        ContentTemplate="{DataTemplate views:PatientsView}"
+        Route="PatientsView" />
+
+    <ShellContent
+        Title="Patient Details"
+        ContentTemplate="{DataTemplate views:PatientDetailView}"
+        Route="PatientsDetail"
+        />
+
 
 
 </Shell>
