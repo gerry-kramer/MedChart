@@ -17,6 +17,11 @@
         {
             Shell.Current.GoToAsync("//PatientsView");
         }
+
+        private void ManageAppointmentsClicked(object sender, EventArgs e)
+        {
+            Shell.Current.GoToAsync("//AppointmentsView");
+        }
     }
 
 }

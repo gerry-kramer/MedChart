@@ -35,6 +35,18 @@
         Route="PatientsDetail"
         />
 
+    <ShellContent
+        Title="Appointments"
+        ContentTemplate="{DataTemplate views:AppointmentsView}"
+        Route="AppointmentsView"
+        />
+
+    <ShellContent
+        Title="Appointment Details"
+        ContentTemplate="{DataTemplate views:AppointmentDetailView}"
+        Route="AppointmentsDetail"
+        />
+
 
 
 </Shell>
