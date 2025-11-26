@@ -13,7 +13,10 @@ namespace Library.MedChart.Services
         
         private PatientService()
         {
-            patients = new List<Patient?>();
+            patients = new List<Patient?>
+            {
+                new Patient{ Id = 1, Name = "TEST" }
+            };
         }
 
         private static PatientService? instance;
