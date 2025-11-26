@@ -424,48 +424,12 @@ namespace CLI.MedChart
                                 }
                             }
 
-                            // checking for double booking
-
-                            foreach (var a in AppointmentService.Current.Appointments)
+                            if (!AppointmentService.Current.TryAddOrUpdate(appointment, out var error))
                             {
-                                if (a != null &&
-                                    a.Physician != null &&
-                                    appointment.Physician != null &&
-                                    a.Physician.Id == appointment.Physician.Id &&
-                                    a.Day == appointment.Day) {
-                                        
-                                        if ((a.Hour == appointment.Hour) ||
-                                            (a.Hour == appointment.Hour - 1 && a.Minute > appointment.Minute) ||
-                                            (a.Hour == appointment.Hour + 1 && a.Minute < appointment.Minute)) {
-
-                                            Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
-                                            appointment.Hour = -1;
-                                            appointment.Minute = -1;
-                                            break;
-
-                                        }
-
-                                }
-                            }
-
-                            // end implementation to copy to case 9
-
-                            
-
-                            if (appointment.Patient == null ||
-                                appointment.Physician == null ||
-                                appointment.Day == null ||
-                                appointment.ampm == null ||
-                                appointment.Hour == -1 ||
-                                appointment.Minute == -1)
-                            {
-                                Console.WriteLine("Appointment creation failed due to missing information.");
+                                Console.WriteLine(error);
                                 break;
-                            } else
-                            {
-                                AppointmentService.Current.AddOrUpdate(appointment);
-                                Console.WriteLine("Appointment created.");
                             }
+                            Console.WriteLine("Appointment created.");
 
                             break;
                         }
@@ -694,39 +658,14 @@ namespace CLI.MedChart
                                         }
                                     }
 
-                                    // checking for double booking
-
-                                    foreach (var a in AppointmentService.Current.Appointments)
-                                    {
-                                        if (a != null &&
-                                            a.Physician != null &&
-                                            newPhysician != null &&
-                                            a.Physician.Id == newPhysician.Id &&
-                                            a.Day == newDay)
-                                        {
-
-                                            if ((a.Hour == newHour) ||
-                                                (a.Hour == newHour - 1 && a.Minute > newMinute) ||
-                                                (a.Hour == newHour + 1 && a.Minute < newMinute))
-                                            {
-
-                                                Console.WriteLine("Appointment time conflicts with existing appointment. Aborted.");
-                                                newHour = -1;
-                                                newMinute = -1;
-                                                break;
-
-                                            }
-
-                                        }
-                                    }
-
-                                    if (newPatient == null || newPhysician == null || 
-                                        newDay == null || newAMPM == null || 
+                                    if (newPatient == null || newPhysician == null ||
+                                        newDay == null || newAMPM == null ||
                                         newHour == -1 || newMinute == -1)
                                     {
                                         Console.WriteLine("Appointment update aborted. One or more fields are invalid.");
                                         break;
-                                    } else
+                                    }
+                                    else
                                     {
                                         appointmentToUpdate.Patient = newPatient;
                                         appointmentToUpdate.Physician = newPhysician;
@@ -735,7 +674,12 @@ namespace CLI.MedChart
                                         appointmentToUpdate.Hour = newHour;
                                         appointmentToUpdate.Minute = newMinute;
 
-                                        AppointmentService.Current.AddOrUpdate(appointmentToUpdate);
+                                        // REPLACED: direct AddOrUpdate -> centralized validation + save
+                                        if (!AppointmentService.Current.TryAddOrUpdate(appointmentToUpdate, out var error))
+                                        {
+                                            Console.WriteLine(error);
+                                            break;
+                                        }
 
                                         Console.WriteLine("Appointment updated.");
                                     }
