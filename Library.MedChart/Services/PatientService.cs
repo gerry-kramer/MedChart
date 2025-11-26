@@ -42,6 +42,8 @@ namespace Library.MedChart.Services
             get { return patients; }
         }
 
+        public Patient? SelectedForEdit { get; set; }
+
         // add or update
         public Patient? AddOrUpdate(Patient? patient)
         {
