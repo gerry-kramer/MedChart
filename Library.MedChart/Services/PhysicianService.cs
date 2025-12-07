@@ -14,9 +14,7 @@ namespace Library.MedChart.Services
 
         private PhysicianService()
         {
-            physicians = new List<Physician?> { 
-                new Physician{ Id = 1, Name = "DR. TEST" }
-            };
+            physicians = new List<Physician?>();
         }
 
         private static PhysicianService? instance;
