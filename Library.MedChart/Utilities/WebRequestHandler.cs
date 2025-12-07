@@ -3,7 +3,6 @@ using System;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using static System.Net.WebRequestMethods;
 
 namespace Library.MedChart.Utilities
 {
@@ -31,7 +30,7 @@ namespace Library.MedChart.Utilities
             }
             catch (Exception e)
             {
-
+                
             }
 
 
@@ -62,7 +61,7 @@ namespace Library.MedChart.Utilities
             }
             catch (Exception e)
             {
-
+                
             }
 
 
