@@ -1,11 +1,8 @@
-﻿using Api.MedChart.Database;
-using Api.MedChart.Enterprise;
+﻿using MedChart.API.Enterprise;
 using Library.MedChart.Models;
-using Library.MedChart.Data;
 using Microsoft.AspNetCore.Mvc;
-using System.Reflection.Metadata;
 
-namespace Api.MedChart.Controllers
+namespace MedChart.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]
@@ -19,9 +16,10 @@ namespace Api.MedChart.Controllers
         }
 
         [HttpGet]
-        public IEnumerable<Physician> Get()
+        public IEnumerable<Physician> Get([FromQuery] string? q = null)
         {
-            return new PhysicianEC().GetPhysicians();
+            var ec = new PhysicianEC();
+            return string.IsNullOrWhiteSpace(q) ? ec.GetPhysicians() : ec.Search(q);
         }
 
         [HttpGet("{id}")]
@@ -42,7 +40,7 @@ namespace Api.MedChart.Controllers
             return new PhysicianEC().AddOrUpdate(physician);
         }
 
-        [HttpPost("Search")]
         
+
     }
 }

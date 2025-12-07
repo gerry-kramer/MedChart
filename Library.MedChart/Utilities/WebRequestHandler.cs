@@ -9,15 +9,16 @@ namespace Library.MedChart.Utilities
 {
     public class WebRequestHandler
     {
+        private string scheme = "http";
         private string host = "localhost";
-        private string port = "7076";
+        private string port = "5160";
         public WebRequestHandler()
         {
 
         }
         public async Task<string> Get(string url)
         {
-            var fullUrl = $"https://{host}:{port}{url}";
+            var fullUrl = $"{scheme}://{host}:{port}{url}";
             try
             {
                 using (var client = new HttpClient())
@@ -39,7 +40,7 @@ namespace Library.MedChart.Utilities
 
         public async Task<string> Delete(string url)
         {
-            var fullUrl = $"https://{host}:{port}{url}";
+            var fullUrl = $"{scheme}://{host}:{port}{url}";
             try
             {
                 using (var client = new HttpClient())
@@ -70,7 +71,7 @@ namespace Library.MedChart.Utilities
 
         public async Task<string> Post(string url, object obj)
         {
-            var fullUrl = $"https://{host}:{port}{url}";
+            var fullUrl = $"{scheme}://{host}:{port}{url}";
             using (var client = new HttpClient())
             {
                 using (var request = new HttpRequestMessage(HttpMethod.Post, fullUrl))

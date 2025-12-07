@@ -1,9 +1,8 @@
 ﻿using Library.MedChart.Models;
-using System.Reflection.Metadata;
 
 namespace MedChart.API.Database
 {
-    public class FakeDatabase
+    public static class FakeDatabase
     {
         public static List<Physician> Physicians = new List<Physician>
         {
