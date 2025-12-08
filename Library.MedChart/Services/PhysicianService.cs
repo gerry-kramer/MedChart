@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Library.MedChart.Models;
+using Library.MedChart.Utilities;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Library.MedChart.Models;
-using Library.MedChart.Utilities;
 
 namespace Library.MedChart.Services
 {
@@ -15,6 +16,12 @@ namespace Library.MedChart.Services
         private PhysicianService()
         {
             physicians = new List<Physician?>();
+
+            var response = new WebRequestHandler().Get("/Physician").Result;
+            if (!string.IsNullOrWhiteSpace(response) && response != "ERROR")
+            {
+                physicians = JsonConvert.DeserializeObject<List<Physician?>>(response) ?? new List<Physician?>();
+            }
         }
 
         private static PhysicianService? instance;
@@ -49,35 +56,44 @@ namespace Library.MedChart.Services
                 return null;
             }
 
-            if (physician.Id <= 0) // assign Id and add
-            {
-                var maxId = physicians.Any()
-                    ? physicians.Where(p => p != null)
-                                .Max(p => p!.Id)
-                    : 0;
+            var payload = new WebRequestHandler().Post("/Physician", physician).Result;
+            if (string.IsNullOrWhiteSpace(payload) || payload == "ERROR") return null;
 
-                physician.Id = maxId + 1;
-                physicians.Add(physician);
+            var fromServer = JsonConvert.DeserializeObject<Physician>(payload);
+            if (fromServer == null) return null;
+
+            if (physician.Id <= 0) // create
+            {
+                
+                physicians.Add(fromServer);
             }
             else // update existing and replace in list
             {
                 var physicianToEdit = physicians
                     .Where(p => p != null)
-                    .FirstOrDefault(p => p!.Id == physician.Id);
+                    .FirstOrDefault(p => p!.Id == fromServer.Id);
 
                 if (physicianToEdit != null)
                 {
                     var index = physicians.IndexOf(physicianToEdit);
                     physicians.RemoveAt(index);
-                    physicians.Insert(index, physician);
+                    physicians.Insert(index, fromServer);
+                }
+                else
+                {
+                    physicians.Add(fromServer);
                 }
             }
 
-            return physician;
+            return fromServer;
         }
 
         public Physician? Delete(int id)
         {
+
+            var payload = new WebRequestHandler().Delete($"/Physician/{id}").Result;
+            if (string.IsNullOrWhiteSpace(payload) || payload == "ERROR") return null;
+
             var physicianToDelete = physicians
                 .Where(p => p != null)
                 .FirstOrDefault(p => p!.Id == id);
@@ -87,7 +103,8 @@ namespace Library.MedChart.Services
                 physicians.Remove(physicianToDelete);
             }
 
-            return physicianToDelete;
+            var deleted = JsonConvert.DeserializeObject<Physician>(payload);
+            return deleted ?? physicianToDelete;
         }
     }
 }
