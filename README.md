@@ -50,5 +50,31 @@ A .NET 8 / .NET MAUI application built in Visual Studio 2022. It demonstrates a 
 
 > Note on running: If the MAUI client can’t reach the API, update `WebRequestHandler` to match the API’s HTTP port (`localhost` desktop, `10.0.2.2` Android emulator).
 
+## Screenshots
+
+MAUI Home Interface
+
+![MAUI Home Interface](images/Maui_Home.png)
+
+MAUI PhysiciansView Interface
+
+![MAUI PhysiciansView Interface](images/Maui_PhysiciansView.png)
+
+MAUI PhysicianDetailView Interface
+
+![MAUI PhysicianDetailView Interface](images/Maui_PhysicianDetailView.png)
+
+Swagger UI GET
+
+![Swagger UI GET](images/get.png)
+
+Swagger UI POST
+
+![Swagger UI POST](images/post.png)
+
+Swagger UI DELETE
+
+![Swagger UI DELETE](images/delete.png)
+
 ## License
 This project was created as part of an academic course. It is not licensed for reuse in commercial or production settings. Educational use is permitted with attribution.
